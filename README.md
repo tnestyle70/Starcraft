@@ -2,7 +2,7 @@
 
 WinAPI와 GDI만으로 RTS의 핵심 구조를 직접 구현한 개인 프로젝트입니다. 프레임워크가 제공하는 기능에 기대지 않고 입력, 명령, 유닛 상태, 길찾기, 시야, 렌더링과 오브젝트 수명을 한 흐름으로 연결하는 것을 목표로 했습니다.
 
-[범용 포트폴리오](https://shy-scorpio-3d0.notion.site/39cb8c3c75e280b597c0fd2f7aaacc43)
+[홍건보 포트폴리오](https://shy-scorpio-3d0.notion.site/43bb8c3c75e281b8b791cdfcb9bf6da3) · [스타크래프트 시연 영상](https://www.youtube.com/watch?v=X-KJvC9OCoU)
 
 ![StarCraft swarm battle](https://raw.githubusercontent.com/tnestyle70/Winters_Engine/main/docs/media/starcraft_swarm_battle.gif)
 
