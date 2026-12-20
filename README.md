@@ -4,7 +4,7 @@ WinAPI와 GDI로 실시간 전략 게임을 구현한 개인 프로젝트입니�
 
 [프로젝트 영상](https://geonbo-game-client.kind-bead-3249.chatgpt.site/#starcraft) · [노션 포트폴리오](https://shy-scorpio-3d0.notion.site/43bb8c3c75e281b8b791cdfcb9bf6da3) · [기술소개서 PDF](https://geonbo-game-client.kind-bead-3249.chatgpt.site/media/presentation.pdf) · [코드리뷰서 PDF](https://geonbo-game-client.kind-bead-3249.chatgpt.site/media/code-review.pdf)
 
-**목차**　[명령 전달](#공격-이동을-명령하고-경로를-계산하는-과정) · [구현 범위](#구현한-범위) · [코드 지도](#코드-지도) · [빌드](#빌드) · [스타크래프트 시연 영상](https://www.youtube.com/watch?v=X-KJvC9OCoU)
+**목차**　[명령 전달](#공격-이동을-명령하고-경로를-계산하는-과정) · [시야 갱신](#시야-갱신과-화면-그리기의-범위를-나눴습니다) · [구현 범위](#구현한-범위) · [코드 지도](#코드-지도) · [빌드](#빌드) · [스타크래프트 시연 영상](https://www.youtube.com/watch?v=X-KJvC9OCoU)
 
 ![StarCraft swarm battle](https://raw.githubusercontent.com/tnestyle70/Winters_Engine/main/docs/media/starcraft_swarm_battle.gif)
 
@@ -45,6 +45,28 @@ order.iPathIndex = 0;
 - `CFogMgr` — `UNKNOWN / EXPLORED / VISIBLE` 3상태 전장의 안개와 캐시 DC
 - `CObjMgr` — 갱신 중 즉시 삭제를 피하는 pending-delete 수명 관리
 - `CTileMgr`·`CEdit` — 타일 편집과 맵 저장·불러오기
+
+## 시야 갱신과 화면 그리기의 범위를 나눴습니다
+
+플레이어가 카메라를 옮기면 이전에 탐색한 지역과 지금 아군이 보고 있는 지역을 구분해야 합니다. 매 프레임 모든 유닛의 시야를 다시 계산하면 유닛 수가 늘수록 같은 검사를 자주 반복하게 됩니다.
+
+[CFogMgr::Update](CFogMgr.cpp#L63-L75)는 일정 시간이 지났을 때 기존 시야를 탐색한 지역으로 돌리고, 아군과 스캔으로 보이는 타일을 갱신합니다. 아래는 설명 주석을 생략한 갱신 조건과 호출 순서입니다.
+
+~~~cpp
+float dt = CTimeMgr::Get_Instance()->GetDT();
+m_fFogUpdateRate += dt;
+if (m_fFogUpdateRate >= UPDATE_INTERVAL)
+{
+    m_fFogUpdateRate = 0.f;
+    ResetVisibleToExplored();
+    UpdateVision();
+    UpdateScan();
+}
+~~~
+
+시야가 바뀐 결과는 다음 갱신 시점까지 늦게 나타날 수 있습니다. [화면을 그리는 함수](CFogMgr.cpp#L263-L291)는 현재 스크롤 위치와 화면 크기로 타일 범위를 정해 필요한 구간만 순회합니다.
+
+마인크래프트 던전스에서 카메라 밖의 지형을 구역 단위로 검사한 과정은 [08 최적화와 프로파일링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e28177b247dea9c3e149d7)에서 볼 수 있습니다.
 
 ## 구현한 범위
 
