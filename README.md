@@ -66,7 +66,7 @@ if (m_fFogUpdateRate >= UPDATE_INTERVAL)
 
 시야가 바뀐 결과는 다음 갱신 시점까지 늦게 나타날 수 있습니다. [화면을 그리는 함수](CFogMgr.cpp#L263-L291)는 현재 스크롤 위치와 화면 크기로 타일 범위를 정해 필요한 구간만 순회합니다.
 
-마인크래프트 던전스에서 카메라 밖의 지형을 구역 단위로 검사한 과정은 [08 최적화와 프로파일링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e28177b247dea9c3e149d7)에서 볼 수 있습니다.
+마인크래프트 던전스에서 카메라 밖의 지형을 구역 단위로 검사한 과정은 [08 최적화와 프로파일링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e2810fb6d1ff27c6b757e8)에서 볼 수 있습니다.
 
 ## 구현한 범위
 
